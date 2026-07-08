@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi princesa 💝</title>
+    <!-- Importamos fuentes hermosas desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Fondo con un degradado romántico degradado */
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffb3c6 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Tarjeta de Cristal (Glassmorphism) - Ajustada para celular */
+        .container {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 30px 20px; /* Reducido para celular */
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(251, 111, 146, 0.28);
+            z-index: 5; /* Por DEBAJO de las fotos y frases que flotan */
+            width: 90%; /* Ancho que deja margen en el celular */
+            max-width: 500px; /* Límite para que no se vea enorme en PC */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            animation: entrada浪漫 1.8s ease-out;
+            color: #5c0d24;
+            max-height: 90vh; /* Para que no se corte en pantallas pequeñas */
+            overflow-y: auto; /* Si el texto es muy largo, permite scroll */
+        }
+
+        /* Título con letra cursiva elegante - Ajustado tamaño para celular */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff477e;
+            font-size: 2.5em; /* Reducido para celular */
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Cuerpo del texto */
+        p {
+            color: #5c0d24;
+            font-size: 1.1em; /* Ajustado para celular */
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        /* Firma */
+        .firma {
+            font-family: 'Dancing Script', cursive;
+            margin-top: 25px;
+            font-size: 2em; /* Ajustado para celular */
+            color: #ff0a54;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.08);
+        }
+
+        /* --- ESTILOS DE LOS ELEMENTOS FLOTANTES --- */
+        
+        /* Corazones */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: flotarGeneral 7s linear infinite;
+            z-index: 1; /* Fondo */
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* FRASES DE AMOR FLOTANTES */
+        .floating-word {
+            position: absolute;
+            bottom: -50px;
+            font-family: 'Dancing Script', cursive;
+            color: #ff477e;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+            animation: flotarGeneral 9s linear infinite;
+            z-index: 15; /* POR ENCIMA DEL TEXTO PRINCIPAL */
+            opacity: 0;
+            white-space: nowrap; /* No rompe la línea */
+            pointer-events: none;
+        }
+
+        /* FOTOS FLOTANTES - AHORA POR ENCIMA */
+        .floating-img {
+            position: absolute;
+            bottom: -250px;
+            width: 180px; /* Un poco más pequeñas para no tapar TODO en celular */
+            height: 180px;
+            object-fit: cover;
+            border-radius: 24px;
+            border: 6px solid #ffffff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+            z-index: 20; /* EL MÁS ALTO - POR ENCIMA DE TODO */
+            opacity: 0;
+            pointer-events: none;
+            animation: flotarFoto 13s linear infinite;
+        }
+
+        /* --- ANIMACIONES --- */
+        
+        /* Animación general para corazones y palabras */
+        @keyframes flotarGeneral {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.2) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animación específica para las fotos (con rotación aleatoria) */
+        @keyframes flotarFoto {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9; /* Más opacidad porque van por encima */
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-140vh) rotate(20deg) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* Animación de entrada de la tarjeta */
+        @keyframes entrada浪漫 {
+            0% { opacity: 0; transform: scale(0.85) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¡Hola mi pollito hermoso! 💝</h1>
+        <p>Quiero que sepas que eres esa niña dulce, consentida a la cual amo con todo mi corazon, mi vida yo se que no soy el mejor novio del mundo y tengo errores, pero mi amor me impulsa a ser mejor, a ser un mejor hombre para ti, mi amor es incondicional y siempre esta ahi para ti, te amo con todo el ser de mi alma mi vida y aunque no te lo dije ayer, estoy muy feliz de cumplir otro mes de vida a tu lado, amandonos como nunca, eres mi niña consentidad... lo eres todo para mi, te amo mucho.</p>
+        <div class="firma">Te amo con todo mi corazón</div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        
+        // 1. Lista de imágenes (asegúrate de tenerlas en tu carpeta)
+        const imagenesDeNosotros = [
+            'imagenes/img1.jpeg', 'imagenes/img2.jpeg', 'imagenes/img3.jpeg',
+            'imagenes/img4.jpeg', 'imagenes/img5.jpeg', 'imagenes/img6.jpeg',
+            'imagenes/img7.jpeg', 'imagenes/img8.jpeg', 'imagenes/img9.jpeg',
+            'imagenes/img10.jpeg', 'imagenes/img11.jpeg', 'imagenes/img12.jpeg',
+            'imagenes/img13.jpeg', 'imagenes/img14.jpeg', 'imagenes/img15.jpeg'
+        ];
+
+        // 2. Lista de frases de amor que flotarán
+        const palabrasAmor = [
+            'te amo', 'mi pollito', 'mi niña hermosa', 'te quiero',
+            'eres el amor de mi vida', 'me encantas', 'niña consentida'
+        ];
+        
+        let indexImagen = 0;
+
+        // Función para crear fotos flotantes (POR ENCIMA)
+        function crearFotoFlotante() {
+            if (imagenesDeNosotros.length === 0) return;
+
+            const img = document.createElement('img');
+            img.src = imagenesDeNosotros[indexImagen];
+            img.classList.add('floating-img');
+
+            // Ciclamos las imágenes
+            indexImagen = (indexImagen + 1) % imagenesDeNosotros.length;
+
+            // Posición horizontal aleatoria, mayor rango porque flotan por encima
+            img.style.left = (Math.random() * 80 + 5) + 'vw';
+            
+            const duracion = Math.random() * 3 + 12; // Entre 12 y 15 segundos
+            img.style.animationDuration = duracion + 's';
+
+            // Rotación inicial ligeramente aleatoria
+            const rotacionInicial = Math.random() * 30 - 15; 
+            img.style.transform = `rotate(${rotacionInicial}deg)`;
+
+            document.body.appendChild(img);
+
+            // Eliminar elemento después de la animación
+            setTimeout(() => { img.remove(); }, duracion * 1000);
+        }
+
+        // Función para crear frases flotantes (POR ENCIMA)
+        function crearPalabraAmor() {
+            if (palabrasAmor.length === 0) return;
+
+            const word = document.createElement('div');
+            word.classList.add('floating-word');
+            
+            // Elegimos una frase aleatoria
+            const fraseAleatoria = palabrasAmor[Math.floor(Math.random() * palabrasAmor.length)];
+            word.innerHTML = fraseAleatoria;
+            
+            // Posición horizontal aleatoria (evitando los bordes extremos)
+            word.style.left = (Math.random() * 70 + 15) + 'vw';
+            
+            const duracion = Math.random() * 3 + 8; // Entre 8 y 11 segundos
+            word.style.animationDuration = duracion + 's';
+            
+            document.body.appendChild(word);
+
+            setTimeout(() => { word.remove(); }, duracion * 1000);
+        }
+
+        // Función para crear corazones (EN EL FONDO)
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('heart');
+            
+            // Variedad de emojis de corazones
+            const tiposCorazones = ['💖', '❤️', '💝', '✨', '💕'];
+            corazon.innerHTML = tiposCorazones[Math.floor(Math.random() * tiposCorazones.length)];
+            
+            corazon.style.left = Math.random() * 100 + 'vw';
+            
+            const tamano = Math.random() * 10 + 15; // Entre 15px y 25px
+            corazon.style.fontSize = tamano + 'px';
+            
+            const duracion = Math.random() * 3 + 6; 
+            corazon.style.animationDuration = duracion + 's';
+            
+            document.body.appendChild(corazon);
+
+            setTimeout(() => { corazon.remove(); }, duracion * 1000);
+        }
+
+        // Intervalos de generación (ajustados para que no se sature)
+        setInterval(crearCorazon, 500);       // Un corazón cada 0.5 seg (fondo)
+        setInterval(crearPalabraAmor, 2500);  // Una frase cada 2.5 seg (encima)
+        setInterval(crearFotoFlotante, 4500); // Una foto cada 4.5 seg (encima)
+    </script>
+</body>
+</html>
